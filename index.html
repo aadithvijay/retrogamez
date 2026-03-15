@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Retro Game Zone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Retro Game Zone</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#game">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#score">Score</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <section id="home" class="container text-center mt-5">
+        <h1>🎮 Retro Game Zone</h1>
+        <p>Select a game to start playing</p>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="game-card">
+                    <h4>Rock Paper Scissors</h4>
+                    <button class="btn btn-primary" onclick="openGame('rps')">
+                        Play
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="game-card">
+                    <h4>Tic Tac Toe</h4>
+                    <button class="btn btn-success" onclick="openGame('ttt')">
+                        Play
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="game-card">
+                    <h4>Dice Roll</h4>
+                    <button class="btn btn-danger" onclick="openGame('dice')">
+                        Play
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="game" class="container mt-5 text-center">
+        <h2 class="mb-4">Featured Games</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="game-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.zaAynERQgSmyUiTBoJ5-ZwHaHa?w=1200&h=1200&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        width="150">
+                    <h4>Rock Paper Scissors</h4>
+                    <p>Challenge computer in the classic game.</p>
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#rpsRules">
+                        Rules
+                    </button>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="game-card">
+                    <img src="https://img.gamemonetize.com/fourvv1oev39x7013ybw5a1pvrd6af0o/512x384.jpg" width="200">
+                    <h4>Tic Tac Toe</h4>
+                    <p>Test your strategy and win the grid.</p>
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#tttRules">
+                        Rules
+                    </button>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="game-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.bXgfuE5UcAzyocSeXxflagHaF4?w=630&h=500&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        width="190">
+                    <h4>Dice Roll</h4>
+                    <p>Roll the dice and test your luck!</p>
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#diceRules">
+                        Rules
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="rps" class="game-section text-center">
+        <h2>Rock Paper Scissors</h2>
+        <div class="hands mt-4">
+            <div class="player">
+                <h4>You</h4>
+                <i id="playerHand" class="fa-solid fa-hand-back-fist hand player-hand"></i>
+            </div>
+            <div class="computer">
+                <h4>Computer</h4>
+                <i id="computerHand" class="fa-solid fa-hand-back-fist hand computer-hand"></i>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-primary m-2" onclick="playRPS('rock')">Rock</button>
+            <button class="btn btn-success m-2" onclick="playRPS('paper')">Paper</button>
+            <button class="btn btn-danger m-2" onclick="playRPS('scissors')">Scissors</button>
+        </div>
+        <h4 class="mt-3" id="rpsResult"></h4>
+        <button onclick="goHome()" class="btn btn-secondary mt-3">
+            Back to Games
+        </button>
+    </section>
+
+    <section id="ttt" class="game-section text-center">
+        <h2>Tic Tac Toe</h2>
+        <div class="board">
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+            <div class="cell" onclick="playTTT(this)"></div>
+        </div>
+        <button onclick="resetTTT()" class="btn btn-warning mt-3">
+            Reset Game
+        </button>
+
+        <button onclick="goHome()" class="btn btn-secondary mt-3">
+            Back to Games
+        </button>
+
+    </section>
+
+    <section id="dice" class="game-section text-center">
+        <h2>Dice Battle</h2>
+        <div class="d-flex justify-content-center gap-5 mt-4">
+            <div>
+                <h4>You</h4>
+                <img id="userDice" width="120" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Dice-1-b.svg">
+            </div>
+
+            <div>
+                <h4>Computer</h4>
+                <img id="computerDice" width="120"
+                    src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Dice-1-b.svg">
+            </div>
+        </div>
+        <br>
+        <button onclick="rollDice()" class="btn btn-warning">
+            Roll Dice
+        </button>
+        <h4 class="mt-3" id="diceResult"></h4>
+        <button onclick="goHome()" class="btn btn-secondary mt-3">
+            Back to Games
+        </button>
+
+    </section>
+
+    <section id="score" class="container text-center mt-5">
+        <h2>Score Board</h2>
+        <p>Player Score: <span id="playerScore">0</span></p>
+        <p>Computer Score: <span id="computerScore">0</span></p>
+        <button class="btn btn-warning" onclick="resetScore()">
+            Reset Score
+        </button>
+
+    </section>
+
+    <div class="modal fade" id="rpsRules">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Rock Paper Scissors Rules</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <ul>
+                        <li>Select Rock, Paper, or Scissors.</li>
+                        <li>Computer also chooses randomly.</li>
+                        <li>Rock beats Scissors.</li>
+                        <li>Scissors beats Paper.</li>
+                        <li>Paper beats Rock.</li>
+                        <li>The winner gets one point.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="tttRules">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Tic Tac Toe Rules</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <ul>
+                        <li>X starts the game.</li>
+                        <li>Players take turns placing X and O.</li>
+                        <li>Get three in a row to win.</li>
+                        <li>Rows, columns or diagonals count.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="diceRules">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Dice Battle Rules</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <ul>
+                        <li>Click Roll Dice.</li>
+                        <li>User and computer roll dice.</li>
+                        <li>Each dice gives number 1-6.</li>
+                        <li>The higher number wins.</li>
+                        <li>Winner score increases.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

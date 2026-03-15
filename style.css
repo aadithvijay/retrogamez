@@ -1,0 +1,175 @@
+body {
+    background: #f4f4f4;
+    font-family: Arial;
+}
+
+#home {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("https://tse2.mm.bing.net/th/id/OIP.VMnwE3E54Y6E4tT8ned0vwHaDt?rs=1&pid=ImgDetMain&o=7&rm=3");
+    background-size: cover;
+    background-position: center;
+    padding: 120px 20px;
+    border-radius: 10px;
+    color: white;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.game-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+}
+
+.game-section {
+    display: none;
+    padding: 40px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.cell {
+    width: 80px;
+    height: 80px;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hands {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+.hand {
+    font-size: 80px;
+}
+
+.player-hand {
+    color: green;
+}
+
+.computer-hand {
+    color: red;
+}
+
+.shake {
+    animation: shake 0.6s infinite;
+}
+
+@keyframes shake {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(20deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-20deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+
+
+#rps {
+    background-image: url("https://tse2.mm.bing.net/th/id/OIP.WdWXtDskZ_iZoyjyKUeo4AHaEo?rs=1&pid=ImgDetMain&o=7&rm=3");
+}
+
+#ttt {
+    background-image: url("https://tse1.explicit.bing.net/th/id/OIP.klI2_wWbp9FNTJUMKOLEGgHaEM?w=600&h=340&rs=1&pid=ImgDetMain&o=7&rm=3");
+}
+
+#dice {
+    background-image: url("https://img.itch.zone/aW1nLzk1MzYxOTgucG5n/original/GalXAT.png");
+}
+
+#rps h2 {
+    color: black;
+}
+
+#rps h4 {
+    color: black;
+}
+
+#rps {
+    color: black;
+}
+
+#home h4 {
+    color: black
+}
+
+#dice h4 {
+    color: cyan;
+}
+
+#dice img {
+    max-width: 120px;
+}
+
+@media (max-width:768px) {
+
+    .board {
+        grid-template-columns: repeat(3, 60px);
+    }
+
+    .cell {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width:768px) {
+
+    .hands {
+        gap: 40px;
+    }
+
+    .hand {
+        font-size: 60px;
+    }
+
+}
+
+@media (max-width:768px) {
+
+    #dice img {
+        max-width: 80px;
+    }
+
+}
